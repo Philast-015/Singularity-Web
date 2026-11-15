@@ -51,19 +51,6 @@ body.settings-open {
     transition: transform 0.26s cubic-bezier(0.2, 0.8, 0.2, 1);
 }
 
-.settings-panel::before {
-    content: "";
-    position: absolute;
-    inset: 0 0 auto;
-    height: 1px;
-    background: linear-gradient(
-        90deg,
-        transparent,
-        rgba(var(--primary-rgb), 0.55),
-        transparent
-    );
-}
-
 .settings-overlay.active .settings-panel {
     transform: none;
 }
@@ -75,11 +62,6 @@ body.settings-open {
     gap: 20px;
     padding: 22px 24px 18px;
     border-bottom: 1px solid var(--border);
-    background: linear-gradient(
-        180deg,
-        rgba(var(--primary-rgb), 0.1),
-        transparent
-    );
 }
 
 .settings-heading {
@@ -100,12 +82,6 @@ body.settings-open {
     line-height: 1.2;
     font-weight: 750;
     letter-spacing: -0.01em;
-}
-
-.settings-subtitle {
-    margin-top: 4px;
-    font-size: 0.85rem;
-    color: var(--muted);
 }
 
 .settings-close {
@@ -174,7 +150,6 @@ body.settings-open {
     gap: 16px;
     min-height: 48px;
     padding: 10px 16px;
-    border-top: 1px solid var(--border);
 }
 
 .setting-row label {
@@ -331,19 +306,6 @@ body.settings-open {
     background: rgba(var(--primary-rgb), 0.03);
 }
 
-.settings-saved {
-    display: flex;
-    align-items: center;
-    gap: 8px;
-    font-size: 0.78rem;
-    color: var(--muted);
-}
-
-.settings-saved i {
-    color: #34d399;
-    font-size: 0.95rem;
-}
-
 .settings-done {
     padding: 8px 20px;
     border-radius: var(--control-radius);
@@ -402,10 +364,6 @@ body.settings-open {
 }
 
 @media (max-width: 520px) {
-    .settings-subtitle {
-        display: none;
-    }
-
     .setting-row {
         flex-wrap: wrap;
     }
@@ -420,10 +378,6 @@ body.settings-open {
 
     .setting-row input[type="color"] {
         margin-left: auto;
-    }
-
-    .settings-saved {
-        display: none;
     }
 
     .settings-footer {
