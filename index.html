@@ -2,6 +2,7 @@
 <html lang="en">
     <head>
         <meta charset="UTF-8" />
+        <base href="/" />
         <meta name="viewport" content="width=device-width, initial-scale=1.0" />
         <title>Singularity - Web</title>
         <link
@@ -54,26 +55,55 @@
             </nav>
 
             <main id="main-view" class="view active">
-                <nav class="cat-sidebar" id="cat-sidebar">
+                <nav
+                    class="cat-bar hidden"
+                    id="cat-bar"
+                    aria-label="Browse categories"
+                >
                     <button
                         class="cat-btn active"
+                        type="button"
+                        data-type="all"
+                        title="All"
+                    >
+                        <i class="bi bi-grid"></i>
+                        <span>All</span>
+                    </button>
+                    <button
+                        class="cat-btn"
+                        type="button"
                         data-type="songs"
                         title="Songs"
                     >
                         <i class="bi bi-music-note-beamed"></i>
-                    </button>
-                    <button class="cat-btn" data-type="albums" title="Albums">
-                        <i class="bi bi-disc"></i>
-                    </button>
-                    <button class="cat-btn" data-type="artists" title="Artists">
-                        <i class="bi bi-person-badge"></i>
+                        <span>Songs</span>
                     </button>
                     <button
                         class="cat-btn"
+                        type="button"
+                        data-type="albums"
+                        title="Albums"
+                    >
+                        <i class="bi bi-disc"></i>
+                        <span>Albums</span>
+                    </button>
+                    <button
+                        class="cat-btn"
+                        type="button"
+                        data-type="artists"
+                        title="Artists"
+                    >
+                        <i class="bi bi-person-badge"></i>
+                        <span>Artists</span>
+                    </button>
+                    <button
+                        class="cat-btn"
+                        type="button"
                         data-type="playlists"
                         title="Playlists"
                     >
                         <i class="bi bi-music-note-list"></i>
+                        <span>Playlists</span>
                     </button>
                 </nav>
                 <section id="detail-view" class="detail-view hidden"></section>
@@ -184,21 +214,17 @@
                                 <div class="setting-row">
                                     <label for="theme-mode">Theme</label>
                                     <select id="theme-mode">
-                                        <option value="dark">Dark</option>
-                                        <option value="light">Light</option>
+                                        <option value="breeze">Breeze</option>
+                                        <option value="gruvbox">Gruvbox</option>
+                                        <option value="oled">OLED</option>
+                                        <option value="monochrome">
+                                            Monochrome
+                                        </option>
                                         <option value="midnight">
                                             Midnight
                                         </option>
                                         <option value="solar">Solar</option>
                                     </select>
-                                </div>
-                                <div class="setting-row">
-                                    <label for="accent-color">Accent</label>
-                                    <input
-                                        id="accent-color"
-                                        type="color"
-                                        value="#6366f1"
-                                    />
                                 </div>
 
                                 <div class="setting-row">
@@ -234,36 +260,12 @@
                                     </select>
                                 </div>
                                 <div class="setting-row">
-                                    <label for="player-accent"
-                                        >Accent source</label
-                                    >
-                                    <select id="player-accent">
-                                        <option value="art">
-                                            From artwork
-                                        </option>
-                                        <option value="theme">
-                                            Theme accent
-                                        </option>
-                                        <option value="custom">Custom</option>
-                                    </select>
-                                </div>
-                                <div class="setting-row" id="player-custom-row">
-                                    <label for="player-custom-accent">
-                                        Custom accent
-                                    </label>
-                                    <input
-                                        id="player-custom-accent"
-                                        type="color"
-                                        value="#6366f1"
-                                    />
-                                </div>
-                                <div class="setting-row">
                                     <label
                                         >Player radius
                                         <span
                                             class="setting-value"
                                             id="player-radius-output"
-                                            >18px</span
+                                            >5px</span
                                         ></label
                                     >
                                     <input
@@ -271,7 +273,7 @@
                                         type="range"
                                         min="0"
                                         max="32"
-                                        value="18"
+                                        value="5"
                                     />
                                 </div>
                                 <div class="setting-row toggle-row">
@@ -315,21 +317,12 @@
                                 </div>
                                 <div class="setting-row toggle-row">
                                     <label for="player-tint"
-                                        >Tint card from artwork</label
+                                        >Tint player from theme accent</label
                                     >
                                     <input
                                         id="player-tint"
                                         type="checkbox"
                                         checked
-                                    />
-                                </div>
-                                <div class="setting-row toggle-row">
-                                    <label for="player-app-accent"
-                                        >Apply accent app-wide</label
-                                    >
-                                    <input
-                                        id="player-app-accent"
-                                        type="checkbox"
                                     />
                                 </div>
                             </div>
@@ -345,7 +338,7 @@
                                         <span
                                             class="setting-value"
                                             id="radius-output"
-                                            >18px</span
+                                            >5px</span
                                         ></label
                                     >
                                     <input
@@ -353,7 +346,7 @@
                                         type="range"
                                         min="0"
                                         max="34"
-                                        value="18"
+                                        value="5"
                                     />
                                 </div>
                                 <div class="setting-row">
@@ -471,6 +464,88 @@
                             Done
                         </button>
                     </footer>
+                </section>
+            </div>
+
+            <div
+                id="share-view"
+                class="share-overlay"
+                role="dialog"
+                aria-modal="true"
+                aria-labelledby="share-title"
+                aria-hidden="true"
+            >
+                <div class="share-backdrop" data-close-share></div>
+                <section class="share-panel">
+                    <header class="share-header">
+                        <div class="share-heading">
+                            <span class="settings-eyebrow">Share track</span>
+                            <h2 id="share-title">Share</h2>
+                            <p id="share-artist" class="share-artist"></p>
+                        </div>
+                        <button
+                            type="button"
+                            class="icon-btn settings-close share-close"
+                            data-close-share
+                            aria-label="Close share"
+                        >
+                            <i class="bi bi-x-lg"></i>
+                        </button>
+                    </header>
+                    <div class="share-body">
+                        <div class="share-preview">
+                            <img id="share-art" class="share-art" alt="" />
+                            <div class="share-qr-wrap">
+                                <canvas
+                                    id="share-qr"
+                                    class="share-qr"
+                                    width="320"
+                                    height="320"
+                                    aria-label="QR code for the share link"
+                                ></canvas>
+                                <img
+                                    id="share-qr-fallback"
+                                    class="share-qr hidden"
+                                    alt="QR code for the share link"
+                                />
+                            </div>
+                        </div>
+                        <label class="share-link-label" for="share-link"
+                            >Share link</label
+                        >
+                        <div class="share-link-row">
+                            <input id="share-link" type="url" readonly />
+                            <button
+                                id="share-copy"
+                                class="play-button"
+                                type="button"
+                            >
+                                <i class="bi bi-link-45deg"></i> Copy
+                            </button>
+                        </div>
+                        <div class="share-actions">
+                            <button
+                                id="share-native"
+                                class="pill-button"
+                                type="button"
+                            >
+                                <i class="bi bi-send"></i> Share…
+                            </button>
+                            <button
+                                id="share-download"
+                                class="pill-button"
+                                type="button"
+                            >
+                                <i class="bi bi-download"></i> Download
+                            </button>
+                        </div>
+                        <p
+                            id="share-status"
+                            class="share-status"
+                            role="status"
+                            aria-live="polite"
+                        ></p>
+                    </div>
                 </section>
             </div>
         </div>
@@ -616,6 +691,26 @@
                                     >0</span
                                 >
                             </button>
+                            <button
+                                id="player-download"
+                                class="icon-btn"
+                                type="button"
+                                aria-label="Download track"
+                                title="Download"
+                                disabled
+                            >
+                                <i class="bi bi-download"></i>
+                            </button>
+                            <button
+                                id="player-share"
+                                class="icon-btn"
+                                type="button"
+                                aria-label="Share track"
+                                title="Share"
+                                disabled
+                            >
+                                <i class="bi bi-share"></i>
+                            </button>
                         </div>
                         <div class="player-actions-group">
                             <div class="player-volume">
@@ -705,7 +800,6 @@
                 </div>
 
                 <div class="fs-panel">
-                    <p id="fs-source" class="fs-source">Now playing</p>
                     <h2 id="fs-title">Nothing playing</h2>
                     <p id="fs-artist" class="fs-artist">
                         Search and play a track
@@ -798,6 +892,26 @@
                                 aria-label="Volume"
                             />
                         </div>
+                        <button
+                            id="fs-download"
+                            class="icon-btn"
+                            type="button"
+                            aria-label="Download track"
+                            title="Download"
+                            disabled
+                        >
+                            <i class="bi bi-download"></i>
+                        </button>
+                        <button
+                            id="fs-share"
+                            class="icon-btn"
+                            type="button"
+                            aria-label="Share track"
+                            title="Share"
+                            disabled
+                        >
+                            <i class="bi bi-share"></i>
+                        </button>
                         <span class="fs-brand" aria-hidden="true">
                             <img src="./logo.svg" alt="" />
                             <span>Flow Saavan</span>
@@ -818,6 +932,8 @@
                 </aside>
             </div>
         </section>
+
+        <div id="toast" class="toast" role="status" aria-live="polite"></div>
 
         <script type="module" src="src/main.js"></script>
     </body>

@@ -1,42 +1,40 @@
 # Flow [Saavn]
 
+<img src="image.png"/>
+
 A web player that streams songs from the JioSaavn library, with no ads.
 
-For a fuller player, check my profile and see **Flow**.
-
-**Live:** https://flow-saavn.pages.dev
+For a fuller player with yt songs also, check my profile and see [Flow](https://github.com/Twinx015/flow)
 
 ## Features
+
 - Ad-free playback
 - Search songs, albums, and artists
-- Play/pause, seek, next/previous
-- Lightweight, runs in the browser
+- Get famous songs all over india
+- Download songs in 320 Kbps
+- Modern themes
+- Local support
 
-## How it works
-1. The frontend sends a search or play request to my custom API.
-2. The API fetches the song's live stream link from JioSaavn.
-3. The link is played in the browser with the HTML `<audio>` tag.
+## How it works ?
 
-## Tech stack
-- Frontend: HTML/CSS/JS
-- Backend: custom API
-- Hosting: Cloudflare Pages
+It uses a custom API cloned from [saavn-api](https://github.com/sumitkolhe/jiosaavn-api) and it also uses [rss](https://rss.marketingtools.apple.com/api/v2/) for top songs in india.
 
 ## Run locally
+
 ```bash
 git clone https://github.com/Twinx015/flow_saavn/
-cd flow-saavn
-# open index.html, or run a local server
-python -m http.server
+cd flow_saavn
+python -m http.server #sharing will not work
 ```
 
-## Roadmap
-- [ ] Personal library with history and liked songs.
-- [ ] Login / Signup.
-- [ ] Share songs using a card.
+## AI Usage
+
+AI was used to improve the product and not to fully generate using one prompt , also most AI things are now removed from the app now.
 
 ## Disclaimer
+
 This is an unofficial project, not affiliated with JioSaavn. All music belongs to its respective owners. Built for personal and educational use.
 
 ## Credits
-Made by Twinx. Music from JioSaavn.
+
+Made by [Twinx](https://github.com/Twinx015). Music from JioSaavn.

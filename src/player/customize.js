@@ -2,7 +2,6 @@
 
 import { el } from "../core/dom.js";
 import { storedSettings } from "../core/storage.js";
-import { applyPlayerTheme } from "./theme.js";
 import { updateTimeUI } from "./ui.js";
 
 export function applyPlayerCustomization() {
@@ -17,8 +16,7 @@ export function applyPlayerCustomization() {
   );
   root.style.setProperty(
     "--player-radius",
-    `${Number(storedSettings["player-radius"] ?? 18)}px`,
+    `${Number(storedSettings["player-radius"] ?? 5)}px`,
   );
-  applyPlayerTheme();
   updateTimeUI();
 }

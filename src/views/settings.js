@@ -1,12 +1,12 @@
 /* Binds every control on the settings screen to state / CSS variables. */
 
-import { API_OPTIONS, DEFAULT_ACCENT } from "../core/config.js";
+import { API_OPTIONS } from "../core/config.js";
 import { $, el } from "../core/dom.js";
 import { state } from "../core/state.js";
 import { saveSettings, storedSettings } from "../core/storage.js";
+import { applyTheme, normalizeTheme } from "../core/themes.js";
 import { clamp } from "../utils/format.js";
 import { applyPlayerCustomization } from "../player/customize.js";
-import { applyPlayerTheme } from "../player/theme.js";
 import {
   updatePlaybackModes,
   updateTimeUI,
@@ -115,21 +115,13 @@ export function bindSettings() {
   );
   bindRange("player-radius", "--player-radius", "px", "player-radius-output");
 
-  const accentInput = $("#accent-color");
-  accentInput.value = saved["accent-color"] || DEFAULT_ACCENT;
-  accentInput.addEventListener("input", (e) => {
-    saveSettings({ "accent-color": e.target.value });
-    applyPlayerTheme();
-  });
-
   const themeSelect = $("#theme-mode");
-  themeSelect.value = saved["theme-mode"] || "dark";
+  themeSelect.value = normalizeTheme(saved["theme-mode"]);
   themeSelect.addEventListener("change", (e) => {
-    body.dataset.theme = e.target.value;
-    saveSettings({ "theme-mode": e.target.value });
-    applyPlayerTheme();
+    const theme = applyTheme(e.target.value);
+    saveSettings({ "theme-mode": theme });
   });
-  body.dataset.theme = themeSelect.value;
+  applyTheme(themeSelect.value);
 
   const layoutSelect = $("#layout-style");
   layoutSelect.value = saved["layout-style"] || "grid";
@@ -181,33 +173,9 @@ export function bindSettings() {
     applyPlayerCustomization();
   });
 
-  const playerAccent = $("#player-accent");
-  const customRow = $("#player-custom-row");
-  const customAccent = $("#player-custom-accent");
-  customAccent.value = saved["player-custom-accent"] || DEFAULT_ACCENT;
-
-  const syncCustomRow = () => {
-    if (!customRow) return;
-    customRow.style.display = playerAccent.value === "custom" ? "" : "none";
-  };
-
-  playerAccent.value = saved["player-accent"] || "art";
-  playerAccent.addEventListener("change", (e) => {
-    saveSettings({ "player-accent": e.target.value });
-    syncCustomRow();
-    applyPlayerTheme();
-  });
-  syncCustomRow();
-
-  customAccent.addEventListener("input", (e) => {
-    saveSettings({ "player-custom-accent": e.target.value });
-    applyPlayerTheme();
-  });
-
   bindPlayerToggle("player-vinyl");
   bindPlayerToggle("player-volume");
   bindPlayerToggle("player-tint");
-  bindPlayerToggle("player-app-accent");
   bindPlayerToggle("player-hover", () => {});
   bindPlayerToggle("player-remaining", updateTimeUI);
 

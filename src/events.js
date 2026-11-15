@@ -21,6 +21,13 @@ import {
   openSettings,
 } from "./views/settings.js";
 import {
+  closeShare,
+  downloadSong,
+  isShareOpen,
+  openShare,
+} from "./views/share.js";
+import { renderTrending } from "./views/trending.js";
+import {
   closePlayer,
   cycleRepeat,
   handlePrev,
@@ -60,7 +67,7 @@ export function bindEvents() {
     }
   });
 
-  $$(".cat-btn").forEach((b) => {
+  $$(".cat-bar .cat-btn").forEach((b) => {
     b.addEventListener("click", () => {
       const type = b.dataset.type;
       if (state.query) {
@@ -134,6 +141,38 @@ export function bindEvents() {
       deleteLocalSong(removeLocal.dataset.localRemove);
       return;
     }
+    if (e.target.closest("[data-close-share]")) {
+      e.preventDefault();
+      closeShare();
+      return;
+    }
+
+    const trendingLimit = e.target.closest("[data-trending-limit]");
+    if (trendingLimit) {
+      e.preventDefault();
+      renderTrending(Number(trendingLimit.dataset.trendingLimit));
+      return;
+    }
+    if (e.target.closest("[data-trending-retry]")) {
+      e.preventDefault();
+      renderTrending();
+      return;
+    }
+
+    const downloadBtn = e.target.closest("[data-download]");
+    if (downloadBtn) {
+      e.preventDefault();
+      const song = state.allSongs[Number(downloadBtn.dataset.download)];
+      if (song) downloadSong(song, downloadBtn);
+      return;
+    }
+    const shareBtn = e.target.closest("[data-share]");
+    if (shareBtn) {
+      e.preventDefault();
+      const song = state.allSongs[Number(shareBtn.dataset.share)];
+      if (song) openShare(song);
+      return;
+    }
 
     const play = e.target.closest("[data-play]");
     const open = e.target.closest("[data-open]");
@@ -185,6 +224,17 @@ export function bindEvents() {
     setVolume(e.target.value, false),
   );
   el.fsVolumeBar.addEventListener("change", (e) => setVolume(e.target.value));
+
+  [el.playerDownload, el.fsDownload].forEach((button) =>
+    button?.addEventListener("click", () => {
+      if (state.currentSong) downloadSong(state.currentSong, button);
+    }),
+  );
+  [el.playerShare, el.fsShare].forEach((button) =>
+    button?.addEventListener("click", () => {
+      if (state.currentSong) openShare(state.currentSong);
+    }),
+  );
 
   el.closePlayer.addEventListener("click", closePlayer);
   el.playerToggle.addEventListener("click", () => setExpanded(!state.expanded));
@@ -318,6 +368,14 @@ export function bindEvents() {
       return;
     }
 
+    if (isShareOpen()) {
+      if (e.code === "Escape") {
+        e.preventDefault();
+        closeShare();
+      }
+      return;
+    }
+
     const tag = e.target.tagName;
     if (
       tag === "INPUT" ||
@@ -391,7 +449,7 @@ export function bindEvents() {
 /* Local helper kept from the original script: switch the active category pill. */
 function setType(type) {
   state.type = type;
-  $$(".cat-btn").forEach((b) =>
+  $$(".cat-bar .cat-btn").forEach((b) =>
     b.classList.toggle("active", b.dataset.type === type),
   );
 }

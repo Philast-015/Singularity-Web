@@ -29,13 +29,9 @@ body.settings-open {
 .settings-backdrop {
     position: absolute;
     inset: 0;
-    background: rgba(4, 4, 9, 0.64);
+    background: var(--overlay);
     backdrop-filter: blur(10px);
     -webkit-backdrop-filter: blur(10px);
-}
-
-body[data-theme="light"] .settings-backdrop {
-    background: rgba(24, 24, 36, 0.34);
 }
 
 .settings-panel {
@@ -47,7 +43,7 @@ body[data-theme="light"] .settings-backdrop {
     overflow: hidden;
     background: var(--bg-soft);
     border: 1px solid var(--border);
-    border-radius: calc(var(--radius) + 8px);
+    border-radius: var(--radius);
     box-shadow:
         0 32px 90px rgba(0, 0, 0, 0.55),
         0 1px 0 rgba(255, 255, 255, 0.04) inset;
@@ -322,7 +318,7 @@ body[data-theme="light"] .settings-backdrop {
 
 .toggle-row input[type="checkbox"]:checked::before {
     transform: translateX(18px);
-    background: #fff;
+    background: var(--primary-ink);
 }
 
 .settings-footer {
@@ -352,7 +348,7 @@ body[data-theme="light"] .settings-backdrop {
     padding: 8px 20px;
     border-radius: var(--control-radius);
     background: var(--primary);
-    color: #fff;
+    color: var(--primary-ink);
     font-size: 0.85rem;
     font-weight: 650;
     transition:
@@ -385,7 +381,7 @@ body[data-theme="light"] .settings-backdrop {
     .settings-panel {
         width: 100%;
         max-height: 92vh;
-        border-radius: calc(var(--radius) + 8px) calc(var(--radius) + 8px) 0 0;
+        border-radius: var(--radius) var(--radius) 0 0;
     }
 
     .settings-header {

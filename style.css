@@ -1,13 +1,9 @@
-/* ==========================================================================
-   Stylesheet entry point.
-   Order matters: base -> layout -> views -> player -> responsive.
-   ========================================================================== */
-
 @import url("./styles/base.css");
 @import url("./styles/navbar.css");
 @import url("./styles/library.css");
 @import url("./styles/local.css");
 @import url("./styles/settings.css");
+@import url("./styles/share.css");
 @import url("./styles/player.css");
 @import url("./styles/fullscreen.css");
 @import url("./styles/responsive.css");

@@ -1,10 +1,10 @@
 .local-view {
     max-width: 1200px;
-    margin: 20px auto 0;
-    padding: 0 80px 24px 24px;
+    margin: 8px auto 0;
+    padding: 0 24px 24px;
 }
 
-.local-mode .cat-sidebar {
+.local-mode .cat-bar {
     display: none;
 }
 
@@ -112,7 +112,7 @@
 }
 
 .local-list .row-card {
-    grid-template-columns: 30px 48px minmax(0, 1fr) auto auto auto;
+    grid-template-columns: 30px 48px minmax(0, 1fr) auto auto;
 }
 
 .row-remove {

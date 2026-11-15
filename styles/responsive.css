@@ -60,20 +60,24 @@
     }
 
     .results {
-        padding: 0 70px 16px 16px;
+        padding: 0 16px 16px;
         grid-template-columns: repeat(auto-fill, minmax(150px, 1fr));
     }
 
-    .cat-sidebar {
-        right: 10px;
-        padding: 6px;
+    .cat-bar {
+        padding: 10px 16px;
         gap: 6px;
     }
 
     .cat-btn {
-        width: 36px;
-        height: 36px;
-        font-size: 1rem;
+        padding: 7px 12px;
+        font-size: 0.8rem;
+    }
+
+    .trending-head {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 10px;
     }
 
     body[data-layout="compact"] .results {
@@ -188,27 +192,28 @@
         font-size: 0.78rem;
     }
 
-    .cat-sidebar {
-        right: 6px;
-        padding: 4px;
-        gap: 4px;
-        border-radius: var(--radius);
+    .cat-bar {
+        padding: 8px 12px;
+        gap: 5px;
     }
 
     .cat-btn {
-        width: 32px;
-        height: 32px;
+        padding: 6px 10px;
+        font-size: 0.76rem;
+    }
+
+    .cat-btn i {
         font-size: 0.9rem;
     }
 
     .results {
-        padding: 0 50px 16px 16px;
+        padding: 0 16px 16px;
         grid-template-columns: repeat(auto-fill, minmax(130px, 1fr));
         gap: 8px;
     }
 
     .card {
-        padding: 8px;
+        --card-pad: 8px;
     }
 
     .setting-row {

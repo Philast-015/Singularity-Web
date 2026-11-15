@@ -42,6 +42,7 @@ export function getSubtitle(item, fb = "Music") {
       item?.subtitle ||
       item?.owner ||
       item?.role ||
+      item?.description ||
       item?.album?.name ||
       fb,
   );

@@ -15,7 +15,6 @@ import {
   setImg,
   stripHtml,
 } from "../utils/format.js";
-import { setArtAccent } from "./theme.js";
 
 export function effectiveDuration() {
   const live = el.audio.duration;
@@ -170,10 +169,20 @@ export function updateTrackUI(song) {
   el.playerArtist.textContent = artist;
   el.fsTitle.textContent = title;
   el.fsArtist.textContent = artist;
-  el.fsSource.textContent = sourceLabel(song);
 
+  updateTrackActions(song);
   updateMediaMetadata(song);
-  setArtAccent(art);
+}
+
+export function updateTrackActions(song) {
+  const hasTrack = !!song;
+  const canShare = !!(song?.id && !song.isLocal);
+  [el.playerDownload, el.fsDownload].forEach((button) => {
+    if (button) button.disabled = !hasTrack;
+  });
+  [el.playerShare, el.fsShare].forEach((button) => {
+    if (button) button.disabled = !canShare;
+  });
 }
 
 export function resetPlayerUI() {
@@ -187,7 +196,7 @@ export function resetPlayerUI() {
   el.playerArtist.textContent = "Search and play a track";
   el.fsTitle.textContent = "Nothing playing";
   el.fsArtist.textContent = "Search and play a track";
-  el.fsSource.textContent = "Now playing";
+  updateTrackActions(null);
   updateTimeUI();
   updateVolumeUI();
 }

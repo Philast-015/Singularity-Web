@@ -1,0 +1,279 @@
+/* Share dialog, QR code, toasts and download states. */
+
+body.share-open {
+    overflow: hidden;
+}
+
+.share-overlay {
+    position: fixed;
+    inset: 0;
+    z-index: 420;
+    display: grid;
+    place-items: center;
+    padding: 24px;
+    opacity: 0;
+    visibility: hidden;
+    pointer-events: none;
+    transition:
+        opacity 0.22s ease,
+        visibility 0s linear 0.22s;
+}
+
+.share-overlay.active {
+    opacity: 1;
+    visibility: visible;
+    pointer-events: auto;
+    transition:
+        opacity 0.22s ease,
+        visibility 0s;
+}
+
+.share-backdrop {
+    position: absolute;
+    inset: 0;
+    background: var(--overlay);
+    backdrop-filter: blur(10px);
+    -webkit-backdrop-filter: blur(10px);
+}
+
+.share-panel {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    width: min(500px, 100%);
+    max-height: min(90vh, 760px);
+    overflow: hidden;
+    background: var(--bg-soft);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    box-shadow:
+        0 32px 90px rgba(0, 0, 0, 0.55),
+        0 1px 0 rgba(255, 255, 255, 0.04) inset;
+    transform: translateY(16px) scale(0.985);
+    transition: transform 0.26s cubic-bezier(0.2, 0.8, 0.2, 1);
+}
+
+.share-overlay.active .share-panel {
+    transform: none;
+}
+
+.share-header {
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+    gap: 16px;
+    padding: 22px 24px 18px;
+    border-bottom: 1px solid var(--border);
+    background: linear-gradient(
+        180deg,
+        rgba(var(--primary-rgb), 0.1),
+        transparent
+    );
+}
+
+.share-heading {
+    display: grid;
+    gap: 2px;
+    min-width: 0;
+}
+
+.share-heading h2 {
+    overflow: hidden;
+    font-size: 1.2rem;
+    font-weight: 700;
+    line-height: 1.25;
+    letter-spacing: -0.01em;
+    text-overflow: ellipsis;
+}
+
+.share-artist {
+    overflow: hidden;
+    margin-top: 2px;
+    color: var(--muted);
+    font-size: 0.84rem;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+}
+
+.share-close {
+    flex-shrink: 0;
+}
+
+.share-body {
+    display: grid;
+    gap: 14px;
+    padding: 20px 24px 22px;
+    overflow-y: auto;
+}
+
+.share-preview {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 16px;
+    padding: 14px;
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+}
+
+.share-art {
+    width: 108px;
+    height: 108px;
+    flex-shrink: 0;
+    object-fit: cover;
+    border-radius: var(--image-radius);
+    background: var(--bg-soft);
+}
+
+.share-qr-wrap {
+    display: grid;
+    place-items: center;
+    flex-shrink: 0;
+    padding: 8px;
+    background: #fff;
+    border-radius: var(--radius);
+    box-shadow: 0 6px 20px rgba(0, 0, 0, 0.18);
+    line-height: 0;
+}
+
+.share-qr {
+    display: block;
+    width: 132px;
+    height: 132px;
+    object-fit: contain;
+}
+
+.share-link-label {
+    font-size: 0.7rem;
+    font-weight: 700;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: var(--muted);
+}
+
+.share-link-row {
+    display: flex;
+    align-items: stretch;
+    gap: 8px;
+}
+
+.share-link-row input {
+    flex: 1;
+    min-width: 0;
+    padding: 9px 12px;
+    background: var(--bg-soft);
+    border: 1px solid var(--border);
+    color: var(--text);
+    font-size: 0.82rem;
+    outline: none;
+}
+
+.share-link-row input:focus {
+    border-color: rgba(var(--primary-rgb), 0.45);
+    box-shadow: 0 0 0 3px rgba(var(--primary-rgb), 0.12);
+}
+
+.share-link-row .play-button {
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
+    flex-shrink: 0;
+    font-size: 0.8rem;
+}
+
+.share-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+}
+
+.share-actions .pill-button {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+}
+
+.share-status {
+    min-height: 1.15em;
+    color: var(--muted);
+    font-size: 0.78rem;
+}
+
+.is-busy i {
+    display: inline-block;
+    animation: player-spin 0.9s linear infinite;
+}
+
+/* Transient toast */
+
+.toast {
+    position: fixed;
+    left: 50%;
+    bottom: 32px;
+    z-index: 500;
+    max-width: min(90vw, 440px);
+    padding: 10px 16px;
+    border: 1px solid var(--border);
+    border-radius: 999px;
+    background: var(--bg-soft);
+    color: var(--text);
+    font-size: 0.82rem;
+    text-align: center;
+    box-shadow: 0 12px 40px rgba(0, 0, 0, 0.4);
+    opacity: 0;
+    visibility: hidden;
+    pointer-events: none;
+    transform: translate(-50%, 12px);
+    transition:
+        opacity 0.18s ease,
+        transform 0.18s ease,
+        visibility 0s linear 0.18s;
+}
+
+.toast.visible {
+    opacity: 1;
+    visibility: visible;
+    transform: translate(-50%, 0);
+    transition:
+        opacity 0.18s ease,
+        transform 0.18s ease,
+        visibility 0s;
+}
+
+body.player-open .toast {
+    bottom: 110px;
+}
+
+@media (max-width: 760px) {
+    .share-overlay {
+        align-items: end;
+        padding: 0;
+    }
+
+    .share-panel {
+        width: 100%;
+        max-height: 92vh;
+        border-radius: var(--radius) var(--radius) 0 0;
+    }
+
+    .share-header {
+        padding: 18px 18px 14px;
+    }
+
+    .share-body {
+        padding: 16px 18px 20px;
+    }
+}
+
+@media (max-width: 420px) {
+    .share-art {
+        width: 88px;
+        height: 88px;
+    }
+
+    .share-qr {
+        width: 112px;
+        height: 112px;
+    }
+}

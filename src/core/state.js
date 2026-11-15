@@ -3,7 +3,7 @@ import { DEFAULT_API_BASE } from "./config.js";
 /* Single shared application state. Import it wherever you need to read/write. */
 export const state = {
   baseUrl: DEFAULT_API_BASE,
-  type: "songs",
+  type: "all",
   query: "",
   limit: 24,
   qualityIndex: 4,
@@ -17,11 +17,8 @@ export const state = {
   shuffle: false,
   repeat: "off",
   seeking: false,
-  artAccent: null,
-  artSrc: "",
   queueOpen: false,
   expanded: false,
   loadToken: 0,
-  accentToken: 0,
   localTracks: [],
 };

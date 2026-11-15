@@ -1,30 +1,147 @@
+/* Theme tokens. Breeze is the default and lives on :root so it also covers
+   the brief moment before the saved theme is applied to <body>. */
 :root {
-    --primary: #6366f1;
-    --primary-rgb: 99, 102, 241;
-    --bg: #0a0a0f;
-    --bg-soft: #101018;
-    --surface: rgba(255, 255, 255, 0.04);
-    --surface-hover: rgba(255, 255, 255, 0.08);
-    --border: rgba(255, 255, 255, 0.08);
-    --border-hover: rgba(255, 255, 255, 0.15);
+    --primary: #7798ab;
+    --primary-rgb: 119, 152, 171;
+    --primary-ink: #0f1418;
+    --bg: #1c1c1c;
+    --bg-soft: #242424;
+    --surface: rgba(255, 255, 255, 0.045);
+    --surface-hover: rgba(255, 255, 255, 0.085);
+    --border: rgba(255, 255, 255, 0.09);
+    --border-hover: rgba(255, 255, 255, 0.16);
     --text: #f0f0f2;
     --muted: #8a8a96;
-    --radius: 16px;
-    --control-radius: calc(var(--radius) * 0.625);
+    --navbar-bg: rgba(28, 28, 28, 0.72);
+    --scrollbar-thumb: rgba(255, 255, 255, 0.09);
+    --overlay: rgba(4, 4, 9, 0.64);
+    --vinyl-bg: #0b0b0e;
+    --vinyl-line: rgba(255, 255, 255, 0.14);
+    --vinyl-line-weak: rgba(255, 255, 255, 0.07);
+    --vinyl-hole: rgba(255, 255, 255, 0.28);
+    --player-line: rgba(255, 255, 255, 0.12);
+
+    --radius: 5px;
+    --control-radius: var(--radius);
     --density: 12px;
     --font-scale: 1;
 
     --image-radius: var(--radius);
     --navbar-h: 56px;
 
-    --player-accent: var(--primary);
-    --player-accent-rgb: var(--primary-rgb);
-    --player-accent-ink: #ffffff;
-    --player-accent-soft: rgba(var(--primary-rgb), 0.12);
-    --player-accent-softer: rgba(var(--primary-rgb), 0.06);
-    --player-radius: 18px;
+    --player-radius: 5px;
     --player-surface: var(--bg-soft);
-    --player-line: rgba(255, 255, 255, 0.12);
+}
+
+body[data-theme="gruvbox"] {
+    --primary: #fabd2f;
+    --primary-rgb: 250, 189, 47;
+    --primary-ink: #282828;
+    --bg: #282828;
+    --bg-soft: #32302f;
+    --surface: rgba(235, 219, 178, 0.05);
+    --surface-hover: rgba(235, 219, 178, 0.09);
+    --border: rgba(235, 219, 178, 0.12);
+    --border-hover: rgba(235, 219, 178, 0.2);
+    --text: #ebdbb2;
+    --muted: #a89984;
+    --navbar-bg: rgba(40, 40, 40, 0.78);
+    --scrollbar-thumb: rgba(235, 219, 178, 0.15);
+    --overlay: rgba(20, 20, 20, 0.66);
+    --vinyl-bg: #1d2021;
+    --vinyl-line: rgba(235, 219, 178, 0.18);
+    --vinyl-line-weak: rgba(235, 219, 178, 0.09);
+    --vinyl-hole: rgba(235, 219, 178, 0.3);
+    --player-line: rgba(235, 219, 178, 0.16);
+}
+
+body[data-theme="oled"] {
+    --primary: #8ab4f8;
+    --primary-rgb: 138, 180, 248;
+    --primary-ink: #061018;
+    --bg: #000000;
+    --bg-soft: #0b0d0f;
+    --surface: rgba(255, 255, 255, 0.06);
+    --surface-hover: rgba(255, 255, 255, 0.11);
+    --border: rgba(255, 255, 255, 0.12);
+    --border-hover: rgba(255, 255, 255, 0.22);
+    --text: #f5f7fa;
+    --muted: #9aa0a6;
+    --navbar-bg: rgba(0, 0, 0, 0.78);
+    --scrollbar-thumb: rgba(255, 255, 255, 0.14);
+    --overlay: rgba(0, 0, 0, 0.72);
+    --vinyl-bg: #050505;
+    --vinyl-line: rgba(255, 255, 255, 0.18);
+    --vinyl-line-weak: rgba(255, 255, 255, 0.09);
+    --vinyl-hole: rgba(255, 255, 255, 0.34);
+    --player-line: rgba(255, 255, 255, 0.16);
+}
+
+body[data-theme="monochrome"] {
+    --primary: #d4d4d4;
+    --primary-rgb: 212, 212, 212;
+    --primary-ink: #141414;
+    --bg: #111111;
+    --bg-soft: #1a1a1a;
+    --surface: rgba(255, 255, 255, 0.04);
+    --surface-hover: rgba(255, 255, 255, 0.08);
+    --border: rgba(255, 255, 255, 0.1);
+    --border-hover: rgba(255, 255, 255, 0.18);
+    --text: #f2f2f2;
+    --muted: #8c8c8c;
+    --navbar-bg: rgba(17, 17, 17, 0.78);
+    --scrollbar-thumb: rgba(255, 255, 255, 0.12);
+    --overlay: rgba(0, 0, 0, 0.64);
+    --vinyl-bg: #0a0a0a;
+    --vinyl-line: rgba(255, 255, 255, 0.15);
+    --vinyl-line-weak: rgba(255, 255, 255, 0.07);
+    --vinyl-hole: rgba(255, 255, 255, 0.3);
+    --player-line: rgba(255, 255, 255, 0.14);
+}
+
+body[data-theme="midnight"] {
+    --primary: #7aa2f7;
+    --primary-rgb: 122, 162, 247;
+    --primary-ink: #06101f;
+    --bg: #0b1020;
+    --bg-soft: #121a2e;
+    --surface: rgba(226, 237, 255, 0.05);
+    --surface-hover: rgba(226, 237, 255, 0.09);
+    --border: rgba(226, 237, 255, 0.11);
+    --border-hover: rgba(226, 237, 255, 0.2);
+    --text: #e6edf7;
+    --muted: #8b9bb4;
+    --navbar-bg: rgba(11, 16, 32, 0.78);
+    --scrollbar-thumb: rgba(226, 237, 255, 0.12);
+    --overlay: rgba(3, 6, 16, 0.7);
+    --vinyl-bg: #070b16;
+    --vinyl-line: rgba(226, 237, 255, 0.16);
+    --vinyl-line-weak: rgba(226, 237, 255, 0.08);
+    --vinyl-hole: rgba(226, 237, 255, 0.3);
+    --player-line: rgba(226, 237, 255, 0.14);
+}
+
+body[data-theme="solar"] {
+    color-scheme: light;
+    --primary: #b45309;
+    --primary-rgb: 180, 83, 9;
+    --primary-ink: #ffffff;
+    --bg: #f7f4ec;
+    --bg-soft: #ffffff;
+    --surface: rgba(28, 28, 28, 0.035);
+    --surface-hover: rgba(28, 28, 28, 0.07);
+    --border: rgba(28, 28, 28, 0.1);
+    --border-hover: rgba(28, 28, 28, 0.18);
+    --text: #232323;
+    --muted: #6f6a60;
+    --navbar-bg: rgba(247, 244, 236, 0.82);
+    --scrollbar-thumb: rgba(28, 28, 28, 0.16);
+    --overlay: rgba(30, 26, 20, 0.34);
+    --vinyl-bg: #2a2620;
+    --vinyl-line: rgba(255, 255, 255, 0.18);
+    --vinyl-line-weak: rgba(255, 255, 255, 0.09);
+    --vinyl-hole: rgba(255, 255, 255, 0.32);
+    --player-line: rgba(28, 28, 28, 0.14);
 }
 
 * {
@@ -40,6 +157,7 @@ body {
         system-ui,
         -apple-system,
         sans-serif;
+    color-scheme: dark;
     background: var(--bg);
     color: var(--text);
     font-size: calc(15px * var(--font-scale));
@@ -47,18 +165,6 @@ body {
     min-height: 100vh;
     padding-bottom: 0;
     -webkit-font-smoothing: antialiased;
-}
-
-body[data-theme="light"] {
-    --bg: #f4f4f8;
-    --bg-soft: #ffffff;
-    --surface: rgba(0, 0, 0, 0.03);
-    --surface-hover: rgba(0, 0, 0, 0.06);
-    --border: rgba(0, 0, 0, 0.08);
-    --border-hover: rgba(0, 0, 0, 0.15);
-    --text: #1a1a24;
-    --muted: #6b6b78;
-    --player-line: rgba(0, 0, 0, 0.12);
 }
 
 body.no-motion *,
@@ -101,12 +207,8 @@ a {
 }
 
 ::-webkit-scrollbar-thumb {
-    background: rgba(255, 255, 255, 0.08);
+    background: var(--scrollbar-thumb);
     border-radius: 3px;
-}
-
-body[data-theme="light"] ::-webkit-scrollbar-thumb {
-    background: rgba(0, 0, 0, 0.1);
 }
 
 #app {

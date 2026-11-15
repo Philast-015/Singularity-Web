@@ -4,12 +4,17 @@ import { $$, el } from "../core/dom.js";
 import { state } from "../core/state.js";
 import { savePlayerState } from "../core/storage.js";
 import { setImg } from "../utils/format.js";
-import { openCollection, runSearch, setStatus, cancelPendingLoads } from "./results.js";
+import {
+  openCollection,
+  runSearch,
+  cancelPendingLoads,
+} from "./results.js";
 import { renderLocalView } from "./local.js";
 import { closeSettings, openSettings } from "./settings.js";
+import { cancelSharedLoad, closeShare, openSharedTrack } from "./share.js";
+import { cancelTrending, renderTrending } from "./trending.js";
 import {
   renderQueue,
-  sourceLabel,
   updatePlaybackModes,
   updateTimeUI,
   updateVolumeUI,
@@ -23,6 +28,9 @@ export function navigateTo(hash) {
 export function router() {
   const hash = location.hash || "#/";
   cancelPendingLoads();
+  cancelSharedLoad();
+  cancelTrending();
+  closeShare();
 
   if (hash === "#/settings") {
     if (
@@ -47,6 +55,15 @@ export function router() {
   el.results?.classList.remove("hidden");
   document.body.classList.remove("local-mode");
   el.localBtn?.classList.remove("active");
+  setCatBar(false);
+
+  const shareMatch = hash.match(/^#\/share[=/]([^/?#]+)\/?$/);
+  if (shareMatch) {
+    el.mainView.classList.add("active");
+    openSharedTrack(decodeURIComponent(shareMatch[1]));
+    savePlayerState();
+    return;
+  }
 
   if (hash === "#/player") {
     el.fullscreenView.classList.add("active");
@@ -73,14 +90,11 @@ export function router() {
     el.detail.classList.add("hidden");
     el.input.value = "";
     state.query = "";
-    $$(".cat-btn").forEach((b) =>
-      b.classList.toggle("active", b.dataset.type === "songs"),
+    state.type = "all";
+    $$(".cat-bar .cat-btn").forEach((b) =>
+      b.classList.toggle("active", b.dataset.type === "all"),
     );
-    state.type = "songs";
-    setStatus(
-      "Start with a search",
-      "Search for songs, albums, artists, or playlists.",
-    );
+    renderTrending();
     savePlayerState();
     return;
   }
@@ -102,9 +116,10 @@ export function router() {
     query = decodeURIComponent(query.replace(/\+/g, " "));
     el.input.value = query;
     state.query = query;
-    state.type = type;
-    $$(".cat-btn").forEach((b) =>
-      b.classList.toggle("active", b.dataset.type === type),
+    state.type = type || "all";
+    setCatBar(true);
+    $$(".cat-bar .cat-btn").forEach((b) =>
+      b.classList.toggle("active", b.dataset.type === state.type),
     );
     runSearch();
     return;
@@ -114,10 +129,16 @@ export function router() {
   if (collMatch) {
     const type = collMatch[1];
     const id = decodeURIComponent(collMatch[2]);
+    setCatBar(true);
     if (id) openCollection(type, id);
   }
 
   savePlayerState();
+}
+
+/* The category bar belongs to search and collection screens only. */
+function setCatBar(visible) {
+  el.catBar?.classList.toggle("hidden", !visible);
 }
 
 export function syncFullscreen() {
@@ -126,9 +147,6 @@ export function syncFullscreen() {
   setImg(el.fsLabelImg, src);
   el.fsTitle.textContent = el.playerTitle.textContent;
   el.fsArtist.textContent = el.playerArtist.textContent;
-  el.fsSource.textContent = state.currentSong
-    ? sourceLabel(state.currentSong)
-    : "Now playing";
   updatePlaybackModes();
   updateTimeUI();
   updateVolumeUI();

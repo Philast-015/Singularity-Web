@@ -11,7 +11,6 @@ import { api } from "../utils/api.js";
 import { audioUrl, clamp } from "../utils/format.js";
 import { getLocalObjectUrl } from "../core/local.js";
 import { navigateTo } from "../views/router.js";
-import { applyPlayerTheme } from "./theme.js";
 import {
   effectiveDuration,
   renderQueue,
@@ -182,9 +181,6 @@ export function closePlayer() {
   state.queue = [];
   state.queueIndex = -1;
   state.duration = 0;
-  state.artSrc = "";
-  state.artAccent = null;
-  state.accentToken += 1;
   setPlayingUI(false);
   setExpanded(false);
   setQueueOpen(false);
@@ -193,7 +189,6 @@ export function closePlayer() {
   document.body.classList.remove("player-open");
   resetPlayerUI();
   renderQueue();
-  applyPlayerTheme();
   if (location.hash === "#/player") navigateTo("#/");
   savePlayerState();
 }
